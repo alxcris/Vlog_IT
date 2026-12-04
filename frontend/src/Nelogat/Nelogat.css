@@ -1,0 +1,100 @@
+@import url('https://fonts.googleapis.com/css2?family=Finger+Paint&display=swap');
+
+.pagina-nelogat {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+}
+
+.background {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.cadru {
+    position: absolute;
+    top: 2%;
+    left: 2%;
+    width: 96%;
+    height: auto;
+    pointer-events: none;
+}
+
+.zona-logo {
+    position: absolute;
+    top: 12%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.logo-mare {
+    width: 11vw;
+    min-width: 55px;
+    max-width: 160px;
+    object-fit: contain;
+}
+
+.zona-logo h1 {
+    font-family: 'Finger Paint', cursive;
+    font-weight: 400;
+    font-size: clamp(28px, 7.5vw, 128px);
+    line-height: 1;
+    text-align: center;
+    color:black;
+    margin: 0;
+}
+
+.titlu {
+    position: absolute;
+    top: 48%;
+    left: 0;
+    width: 100%;
+    background-color: #2140D8;
+    color:white;
+    text-align: center;
+    padding: 24px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 24px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.titlu p {
+    margin: 0;
+}
+
+.social-media {
+    position: absolute;
+    bottom: 1%;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    color: #2140D8;
+    font-size: clamp(26px, 3vw, 44px);
+    cursor: pointer;
+    z-index: 5;
+}
+
+.social-media a {
+    color: #2140D8;
+}
+
+@media (max-width: 768px) {
+    .titlu {
+        top: 47%;
+        font-size: 13px;
+        padding: 10px 8px;
+    }
+
+    .social-media {
+        bottom: 2%;
+        gap: 18px;
+    }
+
+}
