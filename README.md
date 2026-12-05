@@ -1,14 +1,12 @@
 ![Vlog IT Preview](./frontend/public/vlog-it.png)
 
-### Vlog_IT
+# Vlog_IT
 
 ---
 
 **Vlog_IT** is a Full-Stack Web Application where users can post images and vlogs about anything they find worth posting, and other users can like their posts. Vlog_IT was built using **React**, **NodeJS** & **Express**, and **MongoDB** for the Database.
 
 ## Features (Tasks & Bonuses Completed)
-
----
 
 - **User Authentication:**
   - **User Registration:** Create a new account using a full name, email, phone number, and password with validation
@@ -28,8 +26,6 @@
 
 ## How I've Approached the Code
 
----
-
 - **Authentication & `localStorage`:** During login (`POST /login`), passwords are verified with `bcrypt.compare` and a JWT token is signed. On the frontend, `token` and `user` are stored in `localStorage` and sent in the `Authorization: Bearer <token>` header for protected endpoints (`/profile`, `/vlogs`, `/vlogs/:id/like`).
 - **Video & Image Upload from PC:** Using a hidden `<input type="file" />` wrapped in a styled `<label>` alongside drag-and-drop, videos are sent via `FormData` and handled on the backend by **Multer** (`upload.single("video")`), which saves the video file in `backend/uploads/` (served statically via `express.static("uploads")`) and stores its path in `videoUrl`. Images are converted in the browser with `FileReader.readAsDataURL()` to Base64 strings and saved in `image`. When opening a vlog in `Vlogs.jsx`, it renders a `<video controls>` player if `videoUrl` exists, or falls back to the thumbnail image.
 - **Likes, Leaderboard & OR Filtering:** Each vlog stores an array of user IDs in `likes`. Pressing the like button (`POST /vlogs/:id/like`) adds or removes the current user's ID and refreshes the top 3 list (`GET /vlogs/top`). Filtering (`GET /vlogs?tags=...`) checks if a vlog contains at least one of the selected tags (`OR` logic).
@@ -37,14 +33,10 @@
 
 ## Tech Stack
 
----
-
 - **Frontend:** React, HTML, Vite, CSS
 - **Backend:** Node.js, Express.js, MongoDB
 
 ## Running the Application
-
----
 
 ### Prerequisites
 
