@@ -4,8 +4,8 @@ import nameImage from "../assets/SignIn/IconitaOM.png";
 import phoneImage from "../assets/SignIn/phone.png";
 import lockImage from "../assets/SignIn/lock.png";
 import mailImage from "../assets/SignIn/mail.png";
-import background from "../assets/SignIn/bg.png";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 export default function SignUpPage() {
   const [rememberName, setRememberName] = useState("");
@@ -13,24 +13,36 @@ export default function SignUpPage() {
   const [rememberMail, setRememberMail] = useState("");
   const [Password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+  const navigate = useNavigate();
 
   const server = "http://localhost:6969";
 
   async function handlesignUp(nume, telefon, email, parola) {
-    const requestBody = {
-      name: nume,
-      email: email,
-      telefon: telefon,
-      parola: parola
-    };
+    try {
+      const requestBody = {
+        fullName: nume,
+        telephone: telefon,
+        email: email,
+        password: parola,
+      };
 
-    const response = await fetch(server + "/user-post", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify(requestBody),
-    });
+      const response = await fetch(server + "/register", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify(requestBody),
+      });
 
-    console.log(response);
+      const data = await response.json();
+
+      if (response.ok) {
+        alert("Cont creat cu succes! Te poti loga acum.");
+        navigate("/login");
+      } else {
+        alert(data.message || "Eroare la inregistrare!");
+      }
+    } catch (e) {
+      alert("Nu s-a putut conecta la server!");
+    }
   }
 
   return (
@@ -56,28 +68,31 @@ export default function SignUpPage() {
             setThing={setRememberMail}
           />
           <InputFunction
-            type="Password"
+            type="password"
             text={"Password"}
             image={lockImage}
             setThing={setPassword}
           />
           <InputFunction
-            type="Password"
+            type="password"
             text={"Confirm Password"}
             image={lockImage}
             setThing={setConfirmPassword}
           />
         </div>
-      
+
         <div className="button-wrapper">
           <button
             onClick={() => {
-              if (Password != confirmPassword) {
-                alert("Password Si ConfirmPassword Nu Coincid!");
+              if (!rememberName || !rememberPhone || !rememberMail || !Password) {
+                alert("Completeaza toate campurile!");
+                return;
+              }
+              if (Password !== confirmPassword) {
+                alert("Parolele nu coincid!");
                 return;
               }
               handlesignUp(rememberName, rememberPhone, rememberMail, Password);
-              console.log(rememberName, rememberPhone, rememberMail, Password);
             }}
           >
             Sign Up
