@@ -1,0 +1,538 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+.bg-profile {
+  width: 100%;
+  min-height: 88vh;
+  display: flex;
+  justify-content: center;
+  padding: 45px 20px 0 20px;
+  font-family: 'Montserrat', sans-serif;
+  background-image: url('../assets/SignIn/bg.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.profile-board {
+  width: 82%;
+  max-width: 920px;
+  min-height: 82vh;
+  background-color: #2140D8;
+  color: white;
+  border-radius: 18px 18px 0 0;
+  padding: 32px 36px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.profile-avatar {
+  width: 105px;
+  height: 105px;
+  border-radius: 50%;
+  background-color: #d9d9d9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.camera-icon {
+  width: 50px;
+  height: 50px;
+  object-fit: contain;
+}
+
+.profile-info {
+  flex: 1;
+}
+
+.profile-info h2 {
+  margin: 0;
+  font-size: 28px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.profile-details-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.profile-details-row p {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  color: white;
+}
+
+.admin-tag {
+  background-color: #ffb703;
+  color: #111;
+  font-size: 11px;
+  padding: 3px 9px;
+  border-radius: 10px;
+}
+
+.profile-line {
+  border: none;
+  border-top: 1px solid rgba(255, 255, 255, 0.35);
+  margin: 22px 0 16px 0;
+}
+
+.my-vlogs-heading {
+  text-align: center;
+  margin: 0 0 14px 0;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.profile-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+}
+
+.profile-dark-btn {
+  background-color: #322E33;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  transition: 0.2s;
+}
+
+.profile-dark-btn:hover {
+  background-color: #3f3a40;
+  transform: scale(1.02);
+}
+
+.filter-icon-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.filters-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  background-color: rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.tag-btn {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.tag-btn.active {
+  background: white;
+  color: #2140D8;
+  font-weight: 700;
+}
+
+.clear-btn {
+  background: #dc2626;
+  color: white;
+  border: none;
+  padding: 4px 12px;
+  border-radius: 14px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.empty-text {
+  text-align: center;
+  margin-top: 40px;
+  color: #dbe4ff;
+}
+
+.my-vlogs-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.vlog-thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+  background-color: #d9d9d9;
+  cursor: pointer;
+}
+
+.vlog-card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-top: 6px;
+}
+
+.vlog-card-title {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.vlog-card-stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  color: #dbe4ff;
+  margin-top: 3px;
+}
+
+.likes-box {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.likes-box img {
+  width: 15px;
+  height: 15px;
+}
+
+.dots-btn {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 4px;
+}
+
+.modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 15px;
+}
+
+.create-modal-box {
+  position: relative;
+  background-color: #2140D8;
+  color: white;
+  border-radius: 18px;
+  padding: 28px 34px;
+  width: 100%;
+  max-width: 780px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+}
+
+.create-close-btn {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  background: none;
+  border: none;
+  color: #111;
+  font-size: 22px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.create-modal-grid {
+  display: flex;
+  gap: 32px;
+  align-items: center;
+}
+
+.upload-drop-area {
+  width: 310px;
+  height: 310px;
+  background-color: #3456F5;
+  border-radius: 14px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-shrink: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+.upload-center-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 16px;
+  text-align: center;
+}
+
+.upload-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.upload-pill-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.video-selected-name {
+  margin: 0;
+  font-size: 12px;
+  color: #dbe4ff;
+}
+
+.uploaded-preview-wrap {
+  width: 100%;
+  height: 100%;
+  position: relative;
+}
+
+.uploaded-full-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.overlay-change-btn {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(0, 0, 0, 0.65);
+}
+
+.create-right-col {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding-top: 14px;
+}
+
+.figma-field {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.75);
+  padding-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.figma-field label {
+  font-size: 15px;
+  font-weight: 500;
+  color: white;
+}
+
+.figma-field input {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.create-submit-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.post-vlog-submit-btn {
+  background-color: #322E33;
+  color: white;
+  border: none;
+  padding: 12px 46px;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
+  transition: 0.2s;
+}
+
+.post-vlog-submit-btn:hover {
+  background-color: #3f3a40;
+  transform: scale(1.03);
+}
+
+.popup-box {
+  position: relative;
+  background-color: #2140D8;
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 15px;
+  padding: 28px;
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.popup-box h3 {
+  margin-top: 0;
+  margin-bottom: 18px;
+}
+
+.close-btn {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.popup-body {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.popup-left-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.popup-img {
+  width: 200px;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.popup-inputs {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.line-input {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  padding-bottom: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.line-input label {
+  font-size: 12px;
+  color: #dbe4ff;
+}
+
+.line-input input {
+  background: transparent;
+  border: none;
+  color: white;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.popup-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.save-btn {
+  background-color: white;
+  color: #2140D8;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (max-width: 750px) {
+  .bg-profile {
+    background-image: none;
+    padding: 15px 10px 0 10px;
+  }
+
+  .profile-board {
+    width: 100%;
+    padding: 20px;
+  }
+
+  .profile-header {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .profile-info h2 {
+    justify-content: center;
+  }
+
+  .profile-details-row {
+    justify-content: center;
+  }
+
+  .my-vlogs-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .create-modal-grid {
+    flex-direction: column;
+  }
+
+  .upload-drop-area {
+    width: 100%;
+    height: 220px;
+  }
+}
