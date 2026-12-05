@@ -1,0 +1,36 @@
+.inputLogin-wrapper{
+    display: flex;
+    align-items:center;
+    gap: 20px;
+    width: 100%;
+    justify-content: space-around;
+    border-bottom: 1px solid white;
+    box-sizing: border-box;
+}
+
+.inputLogin-wrapper img {
+    padding-left: 10px;
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+    padding-bottom: 10px;
+}
+
+.inputLogin-wrapper input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 17px;
+    font-weight: 400;
+    padding-bottom: 10px;
+}
+
+.inputLogin-wrapper input::placeholder {
+  color: rgba(255, 255, 255, 0.85);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+}
