@@ -29,8 +29,7 @@ export default function Vlogs() {
     try {
       const response = await fetch(server + "/vlogs/top");
       if (response.ok) {
-        const data = await response.json();
-        setTopVlogs(data);
+        setTopVlogs(await response.json());
       }
     } catch (e) {
       console.log("Eroare la leaderboard:", e);
@@ -40,14 +39,13 @@ export default function Vlogs() {
   async function loadVlogs(tagsList) {
     try {
       let url = server + "/vlogs";
-      if (tagsList && tagsList.length > 0) {
+      if (tagsList.length > 0) {
         url = server + "/vlogs?tags=" + tagsList.join(",");
       }
 
       const response = await fetch(url);
       if (response.ok) {
-        const data = await response.json();
-        setVlogs(data);
+        setVlogs(await response.json());
       }
     } catch (e) {
       console.log("Eroare la incarcarea vlogurilor:", e);
@@ -63,8 +61,7 @@ export default function Vlogs() {
 
       const response = await fetch(url);
       if (response.ok) {
-        const data = await response.json();
-        setAvailableTags(data);
+        setAvailableTags(await response.json());
       }
     } catch (e) {
       console.log("Eroare la tag-uri:", e);
@@ -78,9 +75,8 @@ export default function Vlogs() {
   }, []);
 
   function handleTagSearchChange(e) {
-    const val = e.target.value;
-    setTagSearch(val);
-    loadTags(val);
+    setTagSearch(e.target.value);
+    loadTags(e.target.value);
   }
 
   function toggleFilterTag(tag) {
@@ -106,6 +102,13 @@ export default function Vlogs() {
     loadVlogs([]);
   }
 
+  function getTagPillClass(tag) {
+    if (selectedTags.includes(tag)) {
+      return "filter-tag-pill active";
+    }
+    return "filter-tag-pill";
+  }
+
   async function handleLike(e, vlogId) {
     e.stopPropagation();
 
@@ -118,28 +121,15 @@ export default function Vlogs() {
     try {
       const response = await fetch(server + "/vlogs/" + vlogId + "/like", {
         method: "POST",
-        headers: {
-          Authorization: "Bearer " + token,
-        },
+        headers: { Authorization: "Bearer " + token },
       });
-
       const data = await response.json();
 
       if (response.ok) {
-        const vlogsActualizate = [];
-        for (let i = 0; i < vlogs.length; i++) {
-          if (vlogs[i]._id === vlogId) {
-            vlogsActualizate.push({ ...vlogs[i], likes: data.likes });
-          } else {
-            vlogsActualizate.push(vlogs[i]);
-          }
-        }
-        setVlogs(vlogsActualizate);
-
         if (openedVlog && openedVlog._id === vlogId) {
           setOpenedVlog({ ...openedVlog, likes: data.likes });
         }
-
+        loadVlogs(selectedTags);
         loadLeaderboard();
       } else {
         alert(data.message || "Eroare la like!");
@@ -153,18 +143,8 @@ export default function Vlogs() {
     try {
       const response = await fetch(server + "/vlogs/" + vlogId);
       if (response.ok) {
-        const vlogDetalii = await response.json();
-        setOpenedVlog(vlogDetalii);
-
-        const vlogsActualizate = [];
-        for (let i = 0; i < vlogs.length; i++) {
-          if (vlogs[i]._id === vlogId) {
-            vlogsActualizate.push(vlogDetalii);
-          } else {
-            vlogsActualizate.push(vlogs[i]);
-          }
-        }
-        setVlogs(vlogsActualizate);
+        setOpenedVlog(await response.json());
+        loadVlogs(selectedTags);
         loadLeaderboard();
       }
     } catch (e) {
@@ -178,9 +158,7 @@ export default function Vlogs() {
     try {
       const response = await fetch(server + "/vlogs/" + vlogId, {
         method: "DELETE",
-        headers: {
-          Authorization: "Bearer " + token,
-        },
+        headers: { Authorization: "Bearer " + token },
       });
 
       if (response.ok) {
@@ -197,7 +175,7 @@ export default function Vlogs() {
   }
 
   function hasLiked(vlog) {
-    if (!currentUserId || !vlog.likes) {
+    if (!currentUserId) {
       return false;
     }
     for (let i = 0; i < vlog.likes.length; i++) {
@@ -208,77 +186,12 @@ export default function Vlogs() {
     return false;
   }
 
-  function getLikesCount(vlog) {
-    if (vlog.likes) {
-      return vlog.likes.length;
-    }
-    return 0;
-  }
-
-  function getLikeClass(vlog) {
-    if (hasLiked(vlog)) {
-      return "like-btn liked";
-    }
-    return "like-btn";
-  }
-
-  function getBigLikeClass(vlog) {
-    if (hasLiked(vlog)) {
-      return "like-btn like-btn-big liked";
-    }
-    return "like-btn like-btn-big";
-  }
-
-  function getLikeTitle(vlog) {
-    if (hasLiked(vlog)) {
-      return "Unlike";
-    }
-    return "Like";
-  }
-
-  function getTagPillClass(tag) {
-    if (selectedTags.includes(tag)) {
-      return "filter-tag-pill active";
-    }
-    return "filter-tag-pill";
-  }
-
-  function scrollList(id, direction) {
-    const el = document.getElementById(id);
-
-    if (el) {
-      el.scrollBy({ left: direction * el.clientWidth, behavior: "smooth" });
-    }
-  }
-
-  function timeAgo(dateString) {
-    if (!dateString) {
-      return "";
-    }
-
-    const seconds = Math.floor((Date.now() - new Date(dateString)) / 1000);
-    if (seconds < 60) {
-      return "acum cateva secunde";
-    }
-
-    const minutes = Math.floor(seconds / 60);
-
-    if (minutes < 60) {
-      return minutes + " min ago";
-    }
-
-    const hours = Math.floor(minutes / 60);
-
-    if (hours < 24) {
-      return hours + "h ago";
-    }
-
-    const days = Math.floor(hours / 24);
-
-    return days + " days ago";
-  }
-
   function renderCard(vlog) {
+    let likeClass = "like-btn";
+    if (hasLiked(vlog)) {
+      likeClass = "like-btn liked";
+    }
+
     return (
       <div
         key={vlog._id}
@@ -296,12 +209,11 @@ export default function Vlogs() {
 
           <button
             type="button"
-            className={getLikeClass(vlog)}
+            className={likeClass}
             onClick={(e) => handleLike(e, vlog._id)}
-            title={getLikeTitle(vlog)}
           >
             <img src={turtleIcon} alt="Like" />
-            <span>{getLikesCount(vlog)}</span>
+            <span>{vlog.likes.length}</span>
           </button>
         </div>
 
@@ -309,12 +221,11 @@ export default function Vlogs() {
 
         <div className="feed-card-tags">
           <span className="tags-label">Tags:</span>
-          {vlog.tags &&
-            vlog.tags.map((tag, idx) => (
-              <span key={idx} className="vlog-tag-badge">
-                {tag}
-              </span>
-            ))}
+          {vlog.tags.map((tag, idx) => (
+            <span key={idx} className="vlog-tag-badge">
+              {tag}
+            </span>
+          ))}
         </div>
       </div>
     );
@@ -323,8 +234,7 @@ export default function Vlogs() {
   const vlogsCautate = [];
   for (let i = 0; i < vlogs.length; i++) {
     const titluMic = vlogs[i].title.toLowerCase();
-    const cautareMica = searchText.toLowerCase();
-    if (titluMic.includes(cautareMica)) {
+    if (titluMic.includes(searchText.toLowerCase())) {
       vlogsCautate.push(vlogs[i]);
     }
   }
@@ -337,35 +247,18 @@ export default function Vlogs() {
   let feedContent;
   if (vlogsCautate.length === 0) {
     feedContent = <p className="no-vlogs-msg">Nu s-a gasit niciun vlog.</p>;
-
   } else {
     feedContent = (
-      <div className="carousel-wrap">
-        <button
-          type="button"
-          className="carousel-arrow left"
-          onClick={() => scrollList("feed-list", -1)}
-        >
-          ‹
-        </button>
-
-        <div className="feed-grid" id="feed-list">
-          {vlogsCautate.map((vlog) => renderCard(vlog))}
-        </div>
-
-        <button
-          type="button"
-          className="carousel-arrow right"
-          onClick={() => scrollList("feed-list", 1)}
-        >
-          ›
-        </button>
+      <div className="feed-grid">
+        {vlogsCautate.map((vlog) => renderCard(vlog))}
       </div>
     );
   }
-  
+
   let modalMedia = null;
+  let modalLikeClass = "like-btn like-btn-big";
   let authorName = "Anonim";
+
   if (openedVlog) {
     if (openedVlog.videoUrl) {
       modalMedia = (
@@ -384,6 +277,10 @@ export default function Vlogs() {
           className="vlog-modal-img"
         />
       );
+    }
+
+    if (hasLiked(openedVlog)) {
+      modalLikeClass = "like-btn like-btn-big liked";
     }
 
     if (openedVlog.author) {
@@ -469,6 +366,7 @@ export default function Vlogs() {
         <div className="vlog-modal-bg" onClick={() => setOpenedVlog(null)}>
           <div className="vlog-modal-box" onClick={(e) => e.stopPropagation()}>
             <button className="modal-close-btn" onClick={() => setOpenedVlog(null)}>
+              ✕
             </button>
 
             {modalMedia}
@@ -478,25 +376,23 @@ export default function Vlogs() {
 
               <button
                 type="button"
-                className={getBigLikeClass(openedVlog)}
+                className={modalLikeClass}
                 onClick={(e) => handleLike(e, openedVlog._id)}
               >
                 <img src={turtleIcon} alt="Like" />
-                <span>{getLikesCount(openedVlog)}</span>
+                <span>{openedVlog.likes.length}</span>
               </button>
             </div>
 
             <div className="vlog-modal-meta">
               <span>{openedVlog.views} views</span>
-              <span>{timeAgo(openedVlog.createdAt)}</span>
               <span className="vlog-modal-tags">
                 <span className="tags-label">Tags:</span>
-                {openedVlog.tags &&
-                  openedVlog.tags.map((tag, idx) => (
-                    <span key={idx} className="vlog-tag-badge">
-                      {tag}
-                    </span>
-                  ))}
+                {openedVlog.tags.map((tag, idx) => (
+                  <span key={idx} className="vlog-tag-badge">
+                    {tag}
+                  </span>
+                ))}
               </span>
             </div>
 
