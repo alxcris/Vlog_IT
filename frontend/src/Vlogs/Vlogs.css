@@ -1,0 +1,575 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap');
+
+.bg-vlogs {
+  width: 100%;
+  min-height: 88vh;
+  padding: 25px 30px 0 30px;
+  font-family: 'Montserrat', sans-serif;
+  background-image: url('../assets/SignIn/bg.png');
+  background-size: cover;
+  background-position: center;
+}
+
+.top-search-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 28px;
+}
+
+.top-search-bar {
+  width: 100%;
+  max-width: 480px;
+  background-color: #e5e5e5;
+  border: 1px solid #333;
+  border-radius: 25px;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.top-search-bar input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  color: #222;
+}
+
+.vlogs-columns {
+  max-width: 1220px;
+  margin: 0 auto;
+  display: flex;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+.vlogs-feed-box {
+  flex: 2;
+  min-height: 75vh;
+  background-color: #2140D8;
+  color: white;
+  border-radius: 20px 20px 0 0;
+  padding: 28px 32px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.most-liked-box {
+  flex: 1;
+  min-height: 75vh;
+  background-color: #0E4D78;
+  color: white;
+  border-radius: 20px 20px 0 0;
+  padding: 28px 24px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+.section-heading {
+  text-align: center;
+  margin: 0 0 18px 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.feed-filter-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 18px;
+}
+
+.vlogs-dark-btn {
+  background-color: #322E33;
+  color: white;
+  border: none;
+  padding: 9px 18px;
+  border-radius: 10px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.vlogs-dark-btn:hover {
+  background-color: #3f3a40;
+}
+
+.filters-dropdown {
+  background-color: rgba(0, 0, 0, 0.25);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 22px;
+}
+
+.filters-top-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.tag-search-input {
+  flex: 1;
+  min-width: 180px;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: none;
+  outline: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 13px;
+}
+
+.clear-filters-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filters-tags-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.filter-tag-pill {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  padding: 5px 12px;
+  border-radius: 15px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.filter-tag-pill.active {
+  background-color: white;
+  color: #2140D8;
+  font-weight: 700;
+}
+
+.feed-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.leaderboard-list {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.no-vlogs-msg {
+  text-align: center;
+  margin-top: 40px;
+  color: #dbe4ff;
+}
+
+.feed-card {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.feed-card:hover {
+  transform: translateY(-2px);
+}
+
+.feed-card-img {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 14px;
+  background-color: #d9d9d9;
+  display: block;
+}
+
+.feed-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.feed-card-title {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.like-btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background-color: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: white;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  opacity: 0.75;
+  transition: 0.2s;
+}
+
+.like-btn img {
+  width: 18px;
+  height: 18px;
+  filter: grayscale(70%);
+}
+
+.like-btn.liked {
+  background-color: white;
+  color: #2140D8;
+  border-color: #ffb703;
+  opacity: 1;
+  transform: scale(1.05);
+  box-shadow: 0 0 10px rgba(255, 183, 3, 0.6);
+}
+
+.like-btn.liked img {
+  filter: none;
+}
+
+.feed-card-views {
+  margin: 4px 0 8px 0;
+  font-size: 12px;
+  color: #dbe4ff;
+}
+
+.feed-card-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.tags-label {
+  font-size: 11px;
+  color: #dbe4ff;
+}
+
+.vlog-tag-badge {
+  background-color: #322E33;
+  color: white;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 10px;
+}
+
+
+.vlog-modal-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  padding: 16px;
+}
+
+/* DESKTOP */
+.vlog-modal-box {
+  position: relative;
+  background-color: #2140D8;
+  color: white;
+  border-radius: 28px;
+  padding: 24px 28px 22px 28px;
+  width: 100%;
+  max-width: 860px;
+  max-height: 92vh;
+  overflow-y: auto;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 8px;
+  right: 14px;
+  background: none;
+  border: none;
+  color: white;
+  font-size: 22px;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.vlog-modal-img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 14px;
+  background: #000;
+  margin-top: 18px;
+}
+
+video.vlog-modal-img {
+  object-fit: contain;
+}
+
+.vlog-modal-titlerow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.vlog-modal-titlerow h2 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  text-transform: uppercase;
+  word-break: break-word;
+}
+
+.like-btn-big {
+  font-size: 20px;
+  padding: 6px 16px;
+  flex-shrink: 0;
+}
+
+.like-btn-big img {
+  width: 24px;
+  height: 24px;
+}
+
+.vlog-modal-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 6px;
+  font-size: 11px;
+  color: #dbe4ff;
+}
+
+.vlog-modal-tags {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.vlog-modal-desc {
+  margin: 14px 0 10px 0;
+  font-size: 15px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.vlog-modal-author {
+  margin: 0 0 12px 0;
+  font-size: 12px;
+  color: #dbe4ff;
+}
+
+.admin-delete-btn {
+  background-color: #dc2626;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 8px;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.carousel-wrap {
+  position: relative;
+}
+
+.carousel-arrow {
+  display: none;
+}
+
+@media (max-width: 900px) {
+  .bg-vlogs {
+    padding: 20px 16px 0 16px;
+  }
+
+  .vlogs-columns {
+    flex-direction: row;
+    gap: 18px;
+  }
+
+  .vlogs-feed-box,
+  .most-liked-box {
+    flex: 1;
+    min-width: 0;
+    min-height: auto;
+    padding: 22px 16px;
+    border-radius: 22px 22px 0 0;
+  }
+
+  .feed-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .section-heading {
+    font-size: 20px;
+  }
+
+  .feed-card-title {
+    font-size: 13px;
+  }
+
+  .vlog-modal-box {
+    max-width: 640px;
+    padding: 20px 22px;
+    border-radius: 24px;
+  }
+
+  .modal-close-btn {
+    display: none;
+  }
+
+  .vlog-modal-img {
+    margin-top: 0;
+  }
+
+  .vlog-modal-titlerow h2 {
+    font-size: 20px;
+  }
+
+  .like-btn-big {
+    font-size: 17px;
+  }
+
+  .vlog-modal-desc {
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 600px) {
+  .bg-vlogs {
+    background-image: none;
+    padding: 15px 12px;
+  }
+
+  .vlogs-columns {
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .most-liked-box {
+    order: -1;
+  }
+
+  .vlogs-feed-box,
+  .most-liked-box {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 18px 14px;
+    border-radius: 22px;
+  }
+
+  .feed-grid,
+  .leaderboard-list {
+    display: flex;
+    flex-direction: row;
+    gap: 14px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+  }
+
+  .feed-grid::-webkit-scrollbar,
+  .leaderboard-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .feed-card {
+    flex: 0 0 100%;
+    scroll-snap-align: center;
+  }
+
+  .carousel-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 35%;
+    transform: translateY(-50%);
+    width: 30px;
+    height: 30px;
+    border: none;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.45);
+    color: white;
+    font-size: 22px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .carousel-arrow.left {
+    left: 4px;
+  }
+
+  .carousel-arrow.right {
+    right: 4px;
+  }
+
+  .vlog-modal-bg {
+    padding: 10px;
+  }
+
+  .vlog-modal-box {
+    padding: 14px 14px 16px 14px;
+    border-radius: 20px;
+  }
+
+  .vlog-modal-img {
+    border-radius: 10px;
+  }
+
+  .vlog-modal-titlerow {
+    margin-top: 10px;
+  }
+
+  .vlog-modal-titlerow h2 {
+    font-size: 15px;
+  }
+
+  .like-btn-big {
+    font-size: 14px;
+    padding: 4px 10px;
+  }
+
+  .like-btn-big img {
+    width: 18px;
+    height: 18px;
+  }
+
+  .vlog-modal-meta {
+    gap: 8px;
+    font-size: 10px;
+  }
+
+  .vlog-modal-desc {
+    font-size: 12px;
+  }
+}
