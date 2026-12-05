@@ -285,7 +285,7 @@ export default function Profile() {
   for (let i = 0; i < vlogs.length; i++) {
     if (vlogs[i].likes) {
       for (let j = 0; j < vlogs[i].likes.length; j++) {
-        
+
         const idLike = vlogs[i].likes[j].toString();
         if (user && idLike !== user._id && !unici.includes(idLike)) {
           unici.push(idLike);
@@ -398,6 +398,8 @@ export default function Profile() {
 
               <div className="profile-details-row">
                 <p>Subscribers : {totalSubscribers}</p>
+                <p>Email: {user.email}</p>
+                <p>Phone Number: {user.telephone}</p>
 
                 <button className="profile-dark-btn" onClick={openEditProfile}>
                   Edit Profile
