@@ -1,4 +1,4 @@
-!(./frontend/public/vlog-it.png)
+![Vlog IT Preview](./frontend/public/vlog-it.png)
 
 ### Vlog_IT
 
