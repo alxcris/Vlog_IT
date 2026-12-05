@@ -3,7 +3,6 @@ export default function InputFunction(props){
 
     const {text, image, setThing, type = "text"} = props;
 
-
     const handleChange = (e) => {
         setThing(e.target.value);
     }
