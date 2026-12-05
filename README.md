@@ -92,8 +92,6 @@ And the Frontend will open at the shown LocalHost Link (`http://localhost:5173`)
 
 ## What I've Learned Over the 3 Weeks
 
----
-
 - I have learned a bit about NodeJS and Express since I have never used them before for a Backend.
 - I have learned how to implement the LogIn/SignUp logic and how the encryption works.
 - I have learned more HTML and CSS tags, also including file structure and how they can colide.
