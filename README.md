@@ -1,4 +1,4 @@
-![Vlog IT Preview](./frontend/public/vlog-it.png)
+!(./frontend/public/vlog-it.png)
 
 ### Vlog_IT
 
@@ -16,7 +16,7 @@
   - **Stateful Navbar & Routing:** Displays `Login` and `Register` when logged out, or `Vlogs`, `Profile`, and `Logout` when logged in, using React Router DOM
 - **Profile & Vlog Management:**
   - **User Profile:** View account details, subscriber/like count, edit profile info (`Full Name` and `telephone`), and filter your own vlogs by tags
-  - **Create Vlog:** Post new vlogs via modal with title, description, tags, video URLs, and image upload from PC
+  - **Create Vlog:** Post new vlogs via modal with title, description, tags, video and image upload from PC
   - **Edit & Delete Vlogs (Bonus):** Edit your own vlogs or delete your own posts from the profile page
 - **Authorization & Admin Rights (Bonus):**
   - **Protected Routes & Ownership:** Middleware verifies JWT tokens (`verifyToken`) and checks post ownership before allowing edits or deletions
