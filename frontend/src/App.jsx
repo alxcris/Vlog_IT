@@ -1,10 +1,12 @@
 import { useState } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
 import Navbar from './NavBar/NavBar.jsx';
 import SignUpPage from './SignUp/SignUp.jsx';
 import Nelogat from './Nelogat/Nelogat.jsx';
-//import LogInPage from './Login/Login.jsx'
+import LogInPage from './Login/Login.jsx';
+import Profile from './Profile/Profile.jsx';
+import Vlogs from './Vlogs/Vlogs.jsx';
 
 function App() {
   const [isLogged, setIsLogged] = useState(false);
@@ -18,8 +20,9 @@ function App() {
           <Routes>
             <Route path="/" element={<Nelogat />} />
             <Route path="/register" element={<SignUpPage />} />
-            <Route path="/login" element={<h2>Pagina de Login</h2>} />
-            <Route path="/vlogs" element={<h2>Pagina de Search</h2>} />
+            <Route path="/login" element={<LogInPage setIsLogged={setIsLogged} />} />
+            <Route path="/profile" element={<Profile />} />
+            <Route path="/vlogs" element={<Vlogs />} />
           </Routes>
         </div>
       </div>
