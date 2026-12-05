@@ -1,62 +1,102 @@
-import { useState } from "react";
-import { NavLink } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { NavLink, useNavigate, useLocation } from "react-router-dom";
 import "./NavBar.css";
 import logo from "../assets/SignIn/logo.png";
 import vlog from "../assets/SignIn/vlog.png";
 
 export default function Navbar({ isLogged, setIsLogged }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [loggedIn, setLoggedIn] = useState(Boolean(localStorage.getItem("token")));
+  const navigate = useNavigate();
+  const location = useLocation();
 
-    const [menuOpen, setMenuOpen] = useState(false);
-    const closeMenu = () => {
-        setMenuOpen(false);
+  useEffect(() => {
+    const hasToken = Boolean(localStorage.getItem("token"));
+    setLoggedIn(hasToken);
+  }, [location, isLogged]);
+
+  const closeMenu = () => {
+    setMenuOpen(false);
+  };
+
+  const logout = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    setLoggedIn(false);
+
+    if (setIsLogged) {
+      setIsLogged(false);
     }
 
-    const logout = () => {
-        setIsLogged(false);
-    };
+    closeMenu();
+    navigate("/");
+  };
 
-    let butoaneAutentificare;
-    let miniMeniu;
+  let miniMeniu;
 
-    if (menuOpen) {
-        miniMeniu = "authentification-navbar open";
-    } else {
-        miniMeniu = "authentification-navbar";
-    }
+  if (menuOpen) {
+    miniMeniu = "authentification-navbar open";
+  } else {
+    miniMeniu = "authentification-navbar";
+  }
 
-    if (isLogged) {
-        butoaneAutentificare = (
-          <>
-            <NavLink to="/profile" classNanem="nav-item" onClick={closeMenu}> Profile </NavLink>
-            <p onClick={logout} className="nav-item"> Logout </p>
-          </>
-        );
-    } else {
-        butoaneAutentificare = (
-          <>
-             <NavLink to="/login" className="nav-item" onClick={closeMenu}> Login </NavLink>
-             <NavLink to="/register" className="nav-item" onClick={closeMenu}> Register </NavLink>
-          </>
-        )
-    }
+  let textLinkVlogs;
 
-    return (
-      <div className="navbar-wrapper">
-          <div className="logo-navbar">
-              <img src={vlog} alt="Vlog"></img>
-              <img src={logo} alt="IT"></img>
-          </div>
+  if (loggedIn) {
+    textLinkVlogs = "Vlogs";
+  } else {
+    textLinkVlogs = "Search";
+  }
 
-          <div className="mini-menu" onClick={() => setMenuOpen(!menuOpen)}>
-            <span></span>
-            <span></span>
-            <span></span>
-          </div>
+  let butoaneAutentificare;
 
-          <div className={miniMeniu}>
-            <NavLink to="/vlogs" className="nav-item" onClick={closeMenu}> Search </NavLink>
-            {butoaneAutentificare}
-          </div>
-      </div>
+  if (loggedIn) {
+    butoaneAutentificare = (
+      <>
+        <NavLink to="/profile" className="nav-item" onClick={closeMenu}>
+          Profile
+        </NavLink>
+        <p onClick={logout} className="nav-item" style={{ cursor: "pointer" }}>
+          Logout
+        </p>
+      </>
     );
+  } else {
+    butoaneAutentificare = (
+      <>
+        <NavLink to="/login" className="nav-item" onClick={closeMenu}>
+          Login
+        </NavLink>
+        <NavLink to="/register" className="nav-item" onClick={closeMenu}>
+          Register
+        </NavLink>
+      </>
+    );
+  }
+
+  return (
+    <div className="navbar-wrapper">
+      <div
+        className="logo-navbar"
+        onClick={() => navigate("/")}
+        style={{ cursor: "pointer" }}
+      >
+        <img src={vlog} alt="Vlog" />
+        <img src={logo} alt="IT" />
+      </div>
+
+      <div className="mini-menu" onClick={() => setMenuOpen(!menuOpen)}>
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <div className={miniMeniu}>
+        <NavLink to="/vlogs" className="nav-item" onClick={closeMenu}>
+          {textLinkVlogs}
+        </NavLink>
+        {butoaneAutentificare}
+      </div>
+    </div>
+  );
 }
